@@ -1,1 +1,1 @@
-# advent-of-code
+Advent of code (no AI assistance)
