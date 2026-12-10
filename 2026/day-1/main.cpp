@@ -19,7 +19,11 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
-    // Priority queue comparison orders the first argument on top of the second if true
+    /*
+        Comparison function  orders the first argument on top of the second if true
+        Whilst the priority queue reverses that order
+    */
+
     std::unordered_map<int, int> fmap;
 
     std::string in;
@@ -54,4 +58,9 @@ int main(int argc, char* argv[]) {
     - n for map insertion step
     - nlog(n) for priority queue insertion step
     = n(log(n)) time complexity
+
+    A more optimum solution:
+    - Most frequent, min-heap and remove the top when a frequency larger than the top arrives
+    - Least frequent, max-heap and remove the top when a lwoer frequency arrives
+    - However, the puzzle doesn't specify tie-breaks and this influences the end product
 */
