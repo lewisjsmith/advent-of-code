@@ -10,7 +10,7 @@ using namespace std;
 
 static const string code = "roygbv";
 
-optional<string> reorder(string route, string program) {
+optional<string> reorder(const string& route, const string& program) {
     if(route.size() == 0 || program.size() == 0) return {};
 
     string schema = program.substr(1, program.size() - 1);
@@ -35,7 +35,7 @@ optional<string> reorder(string route, string program) {
     return oss.str();
 }
 
-unordered_map<char, unordered_map<char, int>> to_map(string program) {
+unordered_map<char, unordered_map<char, int>> to_map(const string& program) {
     unordered_map<char, unordered_map<char, int>> map;
 
     for(int i = 0; i < program.size(); i++) {
