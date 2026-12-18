@@ -4,26 +4,27 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <optional>
 
 using namespace std;
 
 static const string code = "roygbv";
 
-string rearrange(string route, string program) {
+optional<string> reorder(string route, string program) {
+    if(route.size() == 0 || program.size() == 0) return {};
 
-    string reorder = program.substr(1, program.size() - 1);
-    reorder += program[0];
+    string schema = program.substr(1, program.size() - 1);
+    schema += program[0];
 
     unordered_map<char, int> mapping;
-    for(int i = 0; i < reorder.size(); i++) {
-        mapping[reorder[i]] = i;
+    for(int i = 0; i < schema.size(); i++) {
+        mapping[schema[i]] = i;
     }
 
     vector<string> subcomponents(program.size(), {""});
     for(auto& c : route) {
-        ostringstream oss;
-        oss << subcomponents[mapping[c]] << c;
-        subcomponents[mapping[c]] = oss.str();
+        if(!mapping.count(c)) return {}; 
+        subcomponents[mapping[c]] += c;
     }
 
     ostringstream oss;
@@ -52,16 +53,22 @@ unordered_map<char, unordered_map<char, int>> to_map(string program) {
 int main(int argc, char* argv[]) {
 
     if(argc != 2) {
-        cout << "input.txt required" << endl;
+        cout << "Error: input.txt required" << endl;
+        return -1;
     }
 
     auto map = to_map(code);
 
     string filename = argv[1];
     fstream f(filename, f.in);
+    if(!f.is_open()) {
+        cout << "Error: file could not be opened using provided path" << endl;
+        return -1;
+    }
 
     int distance = 0;
 
+    // // Part 1
     // char first = 'r';
     // char second = 'r';
 
@@ -71,17 +78,22 @@ int main(int argc, char* argv[]) {
     //     first = second;
     // }
 
+    // Part 2
     ostringstream input;
 
     char in;
-    while(f >> in && !f.eof()) {
+    while(f >> in) {
         input << in;
     }
 
-    string reordered = rearrange(input.str(), code);
+    optional<string> reordered = reorder(input.str(), code);
+    if(!reordered) {
+        cout << "Error: reordering" << endl;
+        return -1;
+    }
 
     char first = 'r';
-    for(auto& second : reordered) {
+    for(auto& second : *reordered) {
         distance += map[first][second];
         first = second;
     }
